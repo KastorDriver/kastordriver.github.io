@@ -7,8 +7,8 @@ description = "Личный блог Романа (Kastor): разработка
 # Язык сайта
 default_language = "ru"
 
-# Sass: тема компилируется из sass/style.scss
-compile_sass = true
+# CSS статический: static/css/main.css
+compile_sass = false
 build_search_index = false
 
 # RSS-фид
@@ -19,8 +19,11 @@ feed_filenames = ["rss.xml"]
 minify_html = true
 
 [markdown]
+insert_anchor_links = "right"
+
 [markdown.highlighting]
-theme = "catppuccin-mocha"
+light_theme = "gruvbox-light-medium"
+dark_theme = "gruvbox-dark-medium"
 
 [extra]
 author = "Kastor"

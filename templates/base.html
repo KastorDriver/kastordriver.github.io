@@ -1,79 +1,109 @@
 <!DOCTYPE html>
-<html lang="ru" class="theme-hacker">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-    {% if page %}
-    {% if page.description %}
-    <meta name="description" content="{{ page.description }}">
-    {% endif %}
-    {% elif section %}
-    {% if section.description %}
-    <meta name="description" content="{{ section.description }}">
-    {% endif %}
-    {% endif %}
-    {% if page %}<link rel="canonical" href="{{ page.permalink }}" />
-    {% elif section %}<link rel="canonical" href="{{ section.permalink }}" />
-    {% else %}<link rel="canonical" href="{{ config.base_url }}" />
-    {% endif %}
-    <link rel="stylesheet" href="{{ get_url(path="style.css") }}">
-    <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path="rss.xml") }}">
-    <script>
-      // Тема из localStorage до отрисовки (без мигания)
-      (function () {
-        var t = null;
-        try { t = localStorage.getItem("theme"); } catch (e) {}
-        if (t === "theme-hacker" || t === "theme-hacker-light") {
-          document.documentElement.className = t;
-        }
-      })();
-    </script>
-    {% block extra_head %}{% endblock extra_head %}
-  </head>
-  <body>
-    {% set root_section = get_section(path="_index.md") %}
-    <header>
-      <nav>
-        <a href="{{ config.base_url }}">/home/</a>
-
-        {# Подсекции #}
-        {% for subsection_path in root_section.subsections %}
-        {% set subsection = get_section(path=subsection_path) %}
-        <a href="{{ subsection.permalink }}">{{ subsection.permalink | replace(from=config.base_url, to="") }}</a>
-        {% endfor %}
-
-        {# Страницы в корне #}
-        {% for pg in root_section.pages %}
-        <a href="{{ pg.permalink }}">{{ pg.permalink | replace(from=config.base_url, to="") }}</a>
-        {% endfor %}
-
-        <a href="{{ get_url(path="rss.xml") }}">/rss.xml</a>
-        <span class="spacer"></span>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Сменить тему" title="Сменить тему: чёрная / белая">[t]</button>
-      </nav>
-    </header>
-    <hr>
-    <main>
-      {% block content %}{% endblock content %}
-    </main>
-    <hr>
-    <footer>
-      <p>Собрано на <a href="https://www.getzola.org/">Zola</a> · тема по мотивам <a href="https://github.com/mxaddict/zolanight">ZolaNight</a> (MIT), палитра — zola-hacker</p>
-    </footer>
-    <script>
-      (function () {
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  {% if page %}
+  {% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
+  {% elif section %}
+  {% if section.description %}<meta name="description" content="{{ section.description }}">{% endif %}
+  {% else %}<meta name="description" content="{{ config.description }}">{% endif %}
+  {% if page %}<link rel="canonical" href="{{ page.permalink }}">
+  {% elif section %}<link rel="canonical" href="{{ section.permalink }}">
+  {% else %}<link rel="canonical" href="{{ config.base_url }}">{% endif %}
+  <link rel="stylesheet" href="{{ get_url(path="css/main.css") }}">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path="rss.xml") }}">
+  <script>(function(){try{var C={light:"theme-light",tokyonight:"theme-tokyonight"};var m=document.cookie.match(/(?:^|; )theme=([a-z-]+)/);var t=m?m[1]:null;if(!t){try{t=localStorage.getItem("theme")}catch(e){}}if(!C[t])t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"tokyonight";document.documentElement.classList.add(C[t]);}catch(e){}})();</script>
+</head>
+<body {% block body_attrs %}{% endblock %}>
+  <nav>
+    <div class="nav-inner">
+      <a href="{{ config.base_url }}">Index</a>
+      <a href="{{ config.base_url }}blog/">Blog</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" data-theme="tokyonight" aria-label="Сменить тему" title="Сменить тему">
+        <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+        <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <a href="{{ get_url(path="rss.xml") }}" class="rss-link" title="RSS">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+      </a>
+    </div>
+  </nav>
+  <main class="container">
+    {% block content %}{% endblock content %}
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="{{ get_url(path="rss.xml") }}">RSS</a>
+        </div>
+        <div class="footer-info">
+          © {{ config.extra.author }} · сайт на <a href="https://www.getzola.org">Zola</a> · стиль — по мотивам <a href="https://grahamhelton.com">grahamhelton.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Порт theme-switcher.js с grahamhelton.com:
+    // tokyonight <-> light, cookie + localStorage, учёт prefers-color-scheme
+    (function () {
+      var STORAGE_KEY = "theme";
+      var THEMES = { tokyonight: "theme-tokyonight", light: "theme-light" };
+      var ORDER = Object.keys(THEMES);
+      function isTheme(v) { return Object.prototype.hasOwnProperty.call(THEMES, v); }
+      function systemPref() {
+        try {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "tokyonight";
+        } catch (_) { return "tokyonight"; }
+      }
+      function readCookie() {
+        var m = document.cookie.match(/(?:^|; )theme=([a-z-]+)/);
+        return m && isTheme(m[1]) ? m[1] : null;
+      }
+      function writeCookie(v) {
+        try { document.cookie = "theme=" + v + "; path=/; max-age=31536000; samesite=lax"; } catch (_) {}
+      }
+      function stored() {
+        var c = readCookie();
+        if (c) return c;
+        try { var v = localStorage.getItem(STORAGE_KEY); return isTheme(v) ? v : null; } catch (_) { return null; }
+      }
+      function apply(theme) {
+        var root = document.documentElement;
+        for (var k in THEMES) { if (THEMES[k]) root.classList.remove(THEMES[k]); }
+        if (THEMES[theme]) root.classList.add(THEMES[theme]);
+        updateButton(theme);
+      }
+      function current() {
+        var root = document.documentElement;
+        for (var k in THEMES) { if (THEMES[k] && root.classList.contains(THEMES[k])) return k; }
+        return "tokyonight";
+      }
+      function next(theme) { var i = ORDER.indexOf(theme); return ORDER[(i + 1) % ORDER.length]; }
+      function setTheme(theme) {
+        apply(theme);
+        writeCookie(theme);
+        try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) {}
+      }
+      function updateButton(theme) {
         var btn = document.getElementById("theme-toggle");
-        var order = ["theme-hacker", "theme-hacker-light"];
-        function cur() {
-          return document.documentElement.classList.contains("theme-hacker-light") ? 1 : 0;
-        }
-        btn.addEventListener("click", function () {
-          var next = order[(cur() + 1) % order.length];
-          document.documentElement.className = next;
-          try { localStorage.setItem("theme", next); } catch (e) {}
-        });
-      })();
-    </script>
-  </body>
+        if (!btn) return;
+        btn.setAttribute("data-theme", theme);
+        btn.setAttribute("aria-label", "Color theme: " + theme + " (click for " + next(theme) + ")");
+        btn.setAttribute("title", "Color theme: " + theme + " (click for " + next(theme) + ")");
+      }
+      apply(stored() || systemPref());
+      try {
+        var mq = window.matchMedia("(prefers-color-scheme: light)");
+        var onChange = function (e) { if (!stored()) apply(e.matches ? "light" : "tokyonight"); };
+        if (mq.addEventListener) mq.addEventListener("change", onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      } catch (_) {}
+      var btn = document.getElementById("theme-toggle");
+      if (btn) btn.addEventListener("click", function () { setTheme(next(current())); });
+    })();
+  </script>
+</body>
 </html>
