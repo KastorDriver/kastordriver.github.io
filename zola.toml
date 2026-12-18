@@ -1,5 +1,5 @@
 # The URL the site will be built for
-base_url = "https://kastordriver.github.io/"
+base_url = "https://kastordriver.dev/"
 
 title = "Kastor"
 description = "Личный блог Романа (Kastor): разработка, безопасность, разное"
