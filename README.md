@@ -39,6 +39,11 @@ GitHub Actions соберёт сайт и выложит на Pages (~1 мину
 ## Структура
 
 - `content/` — статьи (Markdown) и главная
-- `templates/` — шаблоны (vendored [zolanight](https://github.com/mxaddict/zolanight), MIT)
-- `sass/` — палитры тем: `hacker` (чёрная/янтарная) и `hacker-light` (белая/чёрная)
+- `templates/` — шаблоны в markup-стиле grahamhelton.com
+  (base/index/section/page/404)
+- `static/css/main.css` — стили, портированные с grahamhelton.com:
+  палитры gruvbox (база), Flexoki (.theme-light), Tokyo Night
+  (.theme-tokyonight); переключатель темы — кнопки солнце/луна в навигации
+- Подсветка кода: Zola dual-theme (gruvbox-dark-medium / gruvbox-light-medium),
+  `color-scheme` переопределён под тему страницы (см. конец main.css)
 - `public/` — результат сборки (в git не коммитится)
