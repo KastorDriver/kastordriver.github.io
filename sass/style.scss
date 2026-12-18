@@ -1,0 +1,197 @@
+@import 'reset';
+@import 'colors';
+
+// Структура — zolanight (MIT), палитры — чёрная/оранжевая в духе zola-hacker
+// + светлая тема (белый фон, чёрный текст). Класс темы живёт на <html>.
+
+@mixin theme-vars($palette) {
+  --bg-color: #{map-get($palette, bg)};
+  --fg-color: #{map-get($palette, fg)};
+  --comment-color: #{map-get($palette, comment)};
+  --blue-color: #{map-get($palette, blue)};
+  --cyan-color: #{map-get($palette, cyan)};
+  --green-color: #{map-get($palette, green)};
+  --orange-color: #{map-get($palette, orange)};
+  --red-color: #{map-get($palette, red)};
+  --yellow-color: #{map-get($palette, yellow)};
+  --magenta-color: #{map-get($palette, magenta)};
+}
+
+// Генерация классов тем
+@each $name, $palette in $palettes {
+  .theme-#{$name} {
+    @include theme-vars($palette);
+  }
+}
+
+body {
+  font-family:
+    'Hack', 'Source Code Pro', Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 1em;
+  background-color: var(--bg-color);
+  color: var(--fg-color);
+}
+
+a {
+  color: var(--orange-color);
+  text-decoration: underline;
+}
+
+p {
+  margin-bottom: 1em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--blue-color);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+// Лёгкое янтарное свечение заголовков — только в тёмной теме
+.theme-hacker h1,
+.theme-hacker h2,
+.theme-hacker h3,
+.theme-hacker h4,
+.theme-hacker h5,
+.theme-hacker h6 {
+  text-shadow: 0 0 8px rgba(255, 191, 0, 0.15);
+}
+
+h1:before,
+h2:before,
+h3:before,
+h4:before,
+h5:before,
+h6:before {
+  color: var(--cyan-color);
+}
+
+h1:before { content: '# '; }
+h2:before { content: '## '; }
+h3:before { content: '### '; }
+h4:before { content: '#### '; }
+h5:before { content: '##### '; }
+h6:before { content: '###### '; }
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1rem; }
+h5 { font-size: 0.875rem; }
+h6 { font-size: 0.75rem; }
+
+header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+nav a {
+  color: var(--orange-color);
+}
+
+nav a,
+nav span {
+  margin: 0 0.5em;
+}
+
+nav .spacer {
+  flex: 1;
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px dashed var(--cyan-color);
+  border-radius: 4px;
+  color: var(--orange-color);
+  cursor: pointer;
+  padding: 0.05em 0.5em;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 191, 0, 0.1);
+}
+
+time {
+  color: var(--comment-color);
+  margin-right: 0.6em;
+}
+
+code {
+  padding: 0px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--comment-color);
+  background-color: var(--fg-color);
+  color: var(--bg-color);
+}
+
+pre {
+  padding: 1em;
+  border-radius: 5px;
+  border: 1px solid var(--cyan-color);
+  overflow: auto;
+}
+
+// Цвет текста блока кода задаёт инлайн-стиль подсветки (giallo),
+// поэтому здесь его не переопределяем.
+pre > code {
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+}
+
+// Пунктирные разделители — фирменный штрих zola-hacker
+hr {
+  border: 0;
+  height: 0;
+  border-top: 1px dashed var(--cyan-color);
+  margin: 1.5em 0;
+}
+
+blockquote {
+  border-left: 4px solid var(--blue-color);
+  padding: 1em;
+  margin: 1em 0;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+img {
+  border: 1px solid var(--magenta-color);
+  border-radius: 5px;
+  max-width: 100%;
+  height: auto;
+}
+
+.tags a {
+  color: var(--green-color);
+}
+
+/* Список записей блога */
+ul.blog {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.blog li {
+  position: relative;
+}
+
+footer {
+  color: var(--comment-color);
+  font-size: 0.9em;
+}

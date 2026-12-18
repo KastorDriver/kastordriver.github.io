@@ -1,23 +1,30 @@
 {% extends "base.html" %}
 
-{% block content %}
-<section class="home">
-  {{ section.content | safe }}
+{% block title %}{{ section.title }} - {{ config.title }}{% endblock title %}
 
-  {% set blog = get_section(path="blog/_index.md") %}
-  {% if blog.pages | length > 0 %}
-  <h2>Последние записи</h2>
-  <ul class="posts-list">
-    {% for p in blog.pages %}
-    {% if loop.index <= 5 %}
-    <li class="post-entry">
-      <span class="post-date">{{ p.date | date(format="%Y-%m-%d") }}</span>
-      <a href="{{ p.permalink }}" class="post-title">{{ p.title }}</a>
-    </li>
-    {% endif %}
-    {% endfor %}
-  </ul>
-  <p class="more"><a href="{{ config.base_url }}blog/">все записи →</a></p>
+{% block content %}
+<section>
+  {% if section.title %}
+  <h1>{{ section.title }}</h1>
   {% endif %}
+  <div>
+    {{ section.content | safe }}
+  </div>
 </section>
-{% endblock %}
+
+<h2>Последние записи</h2>
+{% set blog_section = get_section(path="blog/_index.md") %}
+<ul>
+  {% for page in blog_section.pages[:5] %}
+  <li>
+    <article>
+      {% if page.date %}
+      <time datetime="{{ page.date | date(format="%Y-%m-%d") }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+      {% endif %}
+      <a href="{{ page.permalink }}">{{ page.title }}</a>
+    </article>
+  </li>
+  {% endfor %}
+</ul>
+{{ super() }}
+{% endblock content %}

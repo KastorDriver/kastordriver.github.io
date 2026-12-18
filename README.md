@@ -39,6 +39,6 @@ GitHub Actions соберёт сайт и выложит на Pages (~1 мину
 ## Структура
 
 - `content/` — статьи (Markdown) и главная
-- `templates/` — шаблоны (свой минималистичный тема: base/index/section/page/404)
-- `static/css/main.css` — стили, три темы на CSS-переменных
+- `templates/` — шаблоны (vendored [zolanight](https://github.com/mxaddict/zolanight), MIT)
+- `sass/` — палитры тем: `hacker` (чёрная/янтарная) и `hacker-light` (белая/чёрная)
 - `public/` — результат сборки (в git не коммитится)

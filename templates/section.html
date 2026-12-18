@@ -1,16 +1,44 @@
 {% extends "base.html" %}
 
-{% block title %}{{ section.title }} | {{ config.title }}{% endblock %}
+{% block title %}{{ section.title }} - {{ config.title }}{% endblock title %}
 
 {% block content %}
 <h1>{{ section.title }}</h1>
-{{ section.content | safe }}
-<ul class="posts-list">
-  {% for p in section.pages %}
-  <li class="post-entry">
-    <span class="post-date">{{ p.date | date(format="%Y-%m-%d") }}</span>
-    <a href="{{ p.permalink }}" class="post-title">{{ p.title }}</a>
+<div>
+  {{ section.content | safe }}
+</div>
+<ul class="blog">
+  {% for page in paginator.pages %}
+  <li>
+    <article>
+      <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
+      {% if page.date %}
+      <p>опубликовано: <time datetime="{{ page.date | date(format="%Y-%m-%d") }}">{{ page.date | date(format="%Y-%m-%d") }}</time></p>
+      {% endif %}
+      {% if page.taxonomies.tags %}
+      <p class="tags">
+      теги: [
+      {% for tag in page.taxonomies.tags %}
+      <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">#{{ tag }}</a>{% if not loop.last %}, {% endif %}
+      {% endfor %}
+      ]
+      {% endif %}
+      {% if page.description %}
+      <p>{{ page.description }}</p>
+      {% endif %}
+    </article>
   </li>
   {% endfor %}
 </ul>
-{% endblock %}
+
+<nav>
+  {% if paginator.previous %}
+  <a href="{{ paginator.previous }}">&lt; назад</a>
+  {% endif %}
+  <span>Стр. {{ paginator.current_index }} из {{ paginator.number_pagers }}</span>
+  {% if paginator.next %}
+  <a href="{{ paginator.next }}">вперёд &gt;</a>
+  {% endif %}
+</nav>
+{{ super() }}
+{% endblock content %}

@@ -1,0 +1,28 @@
+// Color palettes: black/orange "hacker" (zola-hacker colors) + light variant.
+// Variable names match zolanight's theme-vars mixin.
+$palettes: (
+  hacker: (
+    bg: #151515,        // cod-grey (zola-hacker background)
+    fg: #eaeaea,        // gallery
+    comment: #8a8a8a,
+    blue: #ffbf00,      // amber — заголовки
+    cyan: #ff9e64,      // мягкий оранжевый — префиксы заголовков, рамки
+    green: #b5e853,     // conifer — теги
+    orange: #ff9e64,    // ссылки и навигация
+    red: #f7768e,
+    yellow: #e0af68,
+    magenta: #dbbda3,   // bouquet — рамки картинок
+  ),
+  hacker-light: (
+    bg: #ffffff,
+    fg: #151515,        // чёрный текст (белая тема)
+    comment: #555555,
+    blue: #9a6700,      // тёмный янтарный — заголовки читаемы на белом
+    cyan: #b45309,      // тёмно-оранжевый — префиксы и рамки
+    green: #4d7c0f,
+    orange: #c2410c,    // тёмно-оранжевые ссылки
+    red: #be123c,
+    yellow: #a16207,
+    magenta: #8f5536,   // potters-clay
+  ),
+);
