@@ -3241,3 +3241,28 @@ pre { background-color: var(--code-block-bg) !important; }
 /* Ссылка в футере статьи */
 .post-footer a { color: var(--link-static); text-decoration: none; border-bottom: 1px dotted var(--link-underline, var(--link-static)); padding-bottom: 1px; }
 .post-footer a:hover { border-bottom-style: solid; }
+/* Ядовитый tokyo-red (#ff5370) на «ошибочных» токенах (+++ и plain-text в чужих
+   fenced-блоках) — приглушаем до мягкого красно-розового tokyo night */
+.theme-tokyonight pre span[style*="ff5370"] { color: #f7768e !important; }
+/* Якорные ссылки Zola (🔗): маленький ненавязчивый значок, появляется при
+   наведении на заголовок — как .heading-anchor-link у оригинала */
+.zola-anchor {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.4em;
+  font-size: 0.55em;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: none;
+  padding-bottom: 0;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+h1:hover > .zola-anchor, h2:hover > .zola-anchor, h3:hover > .zola-anchor,
+h4:hover > .zola-anchor, h5:hover > .zola-anchor, h6:hover > .zola-anchor,
+h1:target > .zola-anchor, h2:target > .zola-anchor, h3:target > .zola-anchor,
+h4:target > .zola-anchor, h5:target > .zola-anchor, h6:target > .zola-anchor,
+.zola-anchor:hover, .zola-anchor:focus {
+  opacity: 1;
+}
