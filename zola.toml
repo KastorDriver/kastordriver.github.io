@@ -1,7 +1,7 @@
 # The URL the site will be built for
 base_url = "https://kastordriver.dev/"
 
-title = "Kastor"
+title = "Kastor Driver"
 description = "Личный блог Романа (Kastor): разработка, безопасность, разное"
 
 # Язык сайта
@@ -26,4 +26,4 @@ light_theme = "rose-pine-dawn"
 dark_theme = "tokyo-night"
 
 [extra]
-author = "Kastor"
+author = "Kastor Driver"
