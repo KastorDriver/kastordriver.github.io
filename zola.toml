@@ -22,8 +22,8 @@ minify_html = true
 insert_anchor_links = "right"
 
 [markdown.highlighting]
-light_theme = "gruvbox-light-medium"
-dark_theme = "gruvbox-dark-medium"
+light_theme = "rose-pine-dawn"
+dark_theme = "tokyo-night"
 
 [extra]
 author = "Kastor"

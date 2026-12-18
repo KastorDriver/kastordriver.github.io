@@ -3228,9 +3228,12 @@ nav.toc-sidebar::-webkit-scrollbar {
 /* Заголовок статьи: у оригинала h2 в .post-header, здесь семантический h1 */
 .post-header h1 { font-size: 1.8em; margin-bottom: 0.8em; border: none; }
 /* Блоки кода следуют за темой СТРАНИЦЫ, а не за ОС:
-   Zola выводит light-dark() пары + color-scheme:inline; перебиваем его !important */
+   Zola выводит light-dark() пары + color-scheme; перебиваем его !important */
 pre, pre * { color-scheme: dark !important; }
 .theme-light pre, .theme-light pre * { color-scheme: light !important; }
+/* Фон блока кода — из палитры страницы (как у оригинала: #16161e dark / #F2F0E5 light),
+   цвета токенов — из Zola-тем через color-scheme выше */
+pre { background-color: var(--code-block-bg) !important; }
 /* Страница 404 */
 .error-page { text-align: center; padding: 4rem 0; }
 .error-code { font-size: 4rem; margin: 0 0 1rem 0; color: var(--text-title); }
