@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}404 | {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="error-page">
+  <h1>404</h1>
+  <p>Такой страницы нет.</p>
+  <p><a href="{{ config.base_url }}">← на главную</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{{ config.description }}">
+  <link rel="stylesheet" href="{{ get_url(path='css/main.css') }}">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path='rss.xml') }}">
+  <script>
+    (function () {
+      var valid = ["theme-dark", "theme-light", "theme-tokyo"];
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (valid.indexOf(t) === -1) t = "theme-dark";
+      document.documentElement.className = t;
+    })();
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="{{ config.base_url }}">Главная</a>
+    <a href="{{ config.base_url }}blog/">Блог</a>
+    <a href="{{ get_url(path='rss.xml') }}">RSS</a>
+    <span class="spacer"></span>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Сменить тему" title="Сменить тему">◐ тема</button>
+  </nav>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>© {{ config.extra.author }} · сайт собран на <a href="https://www.getzola.org">Zola</a></p>
+  </footer>
+  <script>
+    (function () {
+      var order = ["theme-dark", "theme-light", "theme-tokyo"];
+      var btn = document.getElementById("theme-toggle");
+      function current() {
+        for (var i = 0; i < order.length; i++) {
+          if (document.documentElement.classList.contains(order[i])) return i;
+        }
+        return 0;
+      }
+      btn.addEventListener("click", function () {
+        var next = order[(current() + 1) % order.length];
+        document.documentElement.className = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
