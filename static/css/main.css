@@ -3234,6 +3234,8 @@ pre, pre * { color-scheme: dark !important; }
 /* Фон блока кода — из палитры страницы (как у оригинала: #16161e dark / #F2F0E5 light),
    цвета токенов — из Zola-тем через color-scheme выше */
 pre { background-color: var(--code-block-bg) !important; }
+/* Иконки перед текстом в списках (контакты; стиль feather, как в навигации) */
+.post-content li svg { vertical-align: -0.2em; margin-right: 0.45em; }
 /* Страница 404 */
 .error-page { text-align: center; padding: 4rem 0; }
 .error-code { font-size: 4rem; margin: 0 0 1rem 0; color: var(--text-title); }
