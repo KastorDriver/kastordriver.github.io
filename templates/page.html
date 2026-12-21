@@ -9,9 +9,11 @@
     {% if page.description %}
     <div class="post-description">{{ page.description }}</div>
     {% endif %}
+    {% if page.date %}
     <div class="post-meta">
       <div class="date">Опубликовано: {{ page.date | date(format="%Y-%m-%d") }}</div>
     </div>
+    {% endif %}
   </div>
 
   <div class="post-content">
