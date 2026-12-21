@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,7 +22,7 @@
       <a href="{{ config.base_url }}">Index</a>
       <a href="{{ config.base_url }}blog/">Blog</a>
       <a href="{{ config.base_url }}contacts/">Contacts</a>
-      <button type="button" class="theme-toggle" id="theme-toggle" data-theme="tokyonight" aria-label="Сменить тему" title="Сменить тему">
+      <button type="button" class="theme-toggle" id="theme-toggle" data-theme="tokyonight" aria-label="Toggle theme" title="Toggle theme">
         <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
         <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
       </button>
@@ -47,8 +47,8 @@
     </div>
   </footer>
   <script>
-    // Порт theme-switcher.js с grahamhelton.com:
-    // tokyonight <-> light, cookie + localStorage, учёт prefers-color-scheme
+    // Ported from grahamhelton.com's theme-switcher.js:
+    // tokyonight <-> light, cookie + localStorage, respects prefers-color-scheme
     (function () {
       var STORAGE_KEY = "theme";
       var THEMES = { tokyonight: "theme-tokyonight", light: "theme-light" };

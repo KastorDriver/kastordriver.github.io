@@ -8,7 +8,7 @@
   {{ section.content | safe }}
 </div>
 
-<h2>Последние записи</h2>
+<h2>Latest posts</h2>
 {% set blog = get_section(path="blog/_index.md") %}
 {% set recent = blog.pages[:5] %}
 <ul class="blogs-list">
@@ -19,5 +19,5 @@
   </li>
   {% endfor %}
 </ul>
-<p><a href="{{ config.base_url }}blog/">все записи →</a></p>
+<p><a href="{{ config.base_url }}blog/">all posts →</a></p>
 {% endblock content %}

@@ -1,7 +1,7 @@
 /*
- * Стили портированы с grahamhelton.com (личный блог, personal use).
- * Палитры: base = gruvbox-dark (#111111), .theme-light = Flexoki, .theme-tokyonight = Tokyo Night.
- * Шрифты: Lato (Google Fonts) + системный моноширинный вместо Berkeley Mono.
+ * Styles ported from grahamhelton.com (personal blog, personal use).
+ * Palettes: base = gruvbox-dark (#111111), .theme-light = Flexoki, .theme-tokyonight = Tokyo Night.
+ * Fonts: Lato (Google Fonts) + system monospace instead of Berkeley Mono.
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap");
@@ -2989,7 +2989,7 @@ nav.toc-sidebar::-webkit-scrollbar {
 }
 
 
-/* === blog-fixes.css (оригинал grahamhelton.com) === */
+/* === blog-fixes.css (from the grahamhelton.com original) === */
 /* Blog post image size fixes */
 .post-content img {
   max-width: 100%;
@@ -3061,7 +3061,7 @@ nav.toc-sidebar::-webkit-scrollbar {
   text-decoration: underline;
 } 
 
-/* === inline-стили листинга (оригинал, скоупнуты под .listing-page) === */
+/* === listing inline styles (original, scoped to .listing-page) === */
 
 		body.listing-page {
 			padding-top: 60px;
@@ -3224,30 +3224,30 @@ nav.toc-sidebar::-webkit-scrollbar {
 			}
 		}
 	
-/* === Дополнения порта === */
-/* Заголовок статьи: у оригинала h2 в .post-header, здесь семантический h1 */
+/* === Port additions === */
+/* Post title: the original uses an h2 in .post-header; here it's a semantic h1 */
 .post-header h1 { font-size: 1.8em; margin-bottom: 0.8em; border: none; }
-/* Блоки кода следуют за темой СТРАНИЦЫ, а не за ОС:
-   Zola выводит light-dark() пары + color-scheme; перебиваем его !important */
+/* Code blocks follow the PAGE theme, not the OS:
+   Zola emits light-dark() pairs + color-scheme; override it with !important */
 pre, pre * { color-scheme: dark !important; }
 .theme-light pre, .theme-light pre * { color-scheme: light !important; }
-/* Фон блока кода — из палитры страницы (как у оригинала: #16161e dark / #F2F0E5 light),
-   цвета токенов — из Zola-тем через color-scheme выше */
+/* Code block background comes from the page palette (like the original:
+   #16161e dark / #F2F0E5 light); token colors come from the Zola themes via color-scheme above */
 pre { background-color: var(--code-block-bg) !important; }
-/* Иконки перед текстом в списках (контакты; стиль feather, как в навигации) */
+/* Icons before text in lists (contacts; feather style, like the nav) */
 .post-content li svg { vertical-align: -0.2em; margin-right: 0.45em; }
-/* Страница 404 */
+/* 404 page */
 .error-page { text-align: center; padding: 4rem 0; }
 .error-code { font-size: 4rem; margin: 0 0 1rem 0; color: var(--text-title); }
 .error-message { color: var(--text-muted); }
-/* Ссылка в футере статьи */
+/* Link in the post footer */
 .post-footer a { color: var(--link-static); text-decoration: none; border-bottom: 1px dotted var(--link-underline, var(--link-static)); padding-bottom: 1px; }
 .post-footer a:hover { border-bottom-style: solid; }
-/* Ядовитый tokyo-red (#ff5370) на «ошибочных» токенах (+++ и plain-text в чужих
-   fenced-блоках) — приглушаем до мягкого красно-розового tokyo night */
+/* Poisonous tokyo-red (#ff5370) on "error" tokens (+++ and plain text in
+   foreign fenced blocks) — muted to tokyo night's soft red-pink */
 .theme-tokyonight pre span[style*="ff5370"] { color: #f7768e !important; }
-/* Якорные ссылки Zola (🔗): маленький ненавязчивый значок, появляется при
-   наведении на заголовок — как .heading-anchor-link у оригинала */
+/* Zola anchor links (🔗): a small unobtrusive icon, appears on heading
+   hover — like the original's .heading-anchor-link */
 .zola-anchor {
   display: inline-block;
   vertical-align: middle;

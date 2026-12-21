@@ -1,13 +1,13 @@
 +++
-title = "Главная"
+title = "Home"
 template = "index.html"
 page_template = "page.html"
 
 [extra]
 +++
 
-Привет! Я Роман, в сети — **Kastor**. Бэкенд-разработчик и любитель
-покопаться в том, как всё устроено (и как это ломается).
+Hi! I'm Roman, online as **Kastor**. A backend developer who likes digging
+into how things work (and how they break).
 
-Здесь буду писать про разработку, безопасность и всё, что покажется
-интересным. Подписываться можно на [RSS](rss.xml).
+I'll write here about development, security, and whatever seems interesting.
+You can subscribe via [RSS](rss.xml).

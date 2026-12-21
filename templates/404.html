@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}404 - страница не найдена{% endblock title %}
+{% block title %}404 - page not found{% endblock title %}
 
 {% block content %}
 <div class="error-page">
   <h1 class="error-code">404</h1>
-  <p class="error-message">Похоже, ты свернул не туда. Возможно, это квантовая флуктуация, а возможно, страница просто ушла без адреса пересылки.</p>
-  <p><a href="{{ config.base_url }}">← на Index</a></p>
+  <p class="error-message">Looks like you took a wrong turn. It might be a quantum fluctuation, or the page may have simply left without a forwarding address.</p>
+  <p><a href="{{ config.base_url }}">← back to Index</a></p>
 </div>
 {% endblock content %}
